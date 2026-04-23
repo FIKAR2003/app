@@ -24,6 +24,7 @@ export default function TabsLayout() {
         name="home"
         options={{
           title: 'Home',
+          tabBarButtonTestID: 'tab-home',
           tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
         }}
       />
@@ -31,6 +32,7 @@ export default function TabsLayout() {
         name="anak"
         options={{
           title: 'Anak',
+          tabBarButtonTestID: 'tab-anak',
           tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} />,
         }}
       />
@@ -38,6 +40,7 @@ export default function TabsLayout() {
         name="riwayat"
         options={{
           title: 'Riwayat',
+          tabBarButtonTestID: 'tab-riwayat',
           tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="text-box-outline" size={size} color={color} />,
         }}
       />
@@ -45,6 +48,7 @@ export default function TabsLayout() {
         name="edukasi"
         options={{
           title: 'Edukasi',
+          tabBarButtonTestID: 'tab-edukasi',
           tabBarIcon: ({ color, size }) => <Ionicons name="book-outline" size={size} color={color} />,
         }}
       />
@@ -52,6 +56,7 @@ export default function TabsLayout() {
         name="tentang"
         options={{
           title: 'Tentang',
+          tabBarButtonTestID: 'tab-tentang',
           tabBarIcon: ({ color, size }) => <Ionicons name="information-circle-outline" size={size} color={color} />,
         }}
       />
