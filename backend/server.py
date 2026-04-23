@@ -4,6 +4,7 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Depends
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os, logging, uuid, bcrypt, jwt
@@ -107,19 +108,19 @@ class WeightEntryCreate(BaseModel):
 
 
 EDUCATION_MATERIALS = [
-    {"id": "gizi-seimbang", "title": "Gizi Seimbang", "subtitle": "Kenali 4 pilar gizi seimbang untuk anak.", "icon": "nutrition", "color": "#FFE4EC",
+    {"id": "gizi-seimbang", "title": "Gizi Seimbang", "subtitle": "Kenali 4 pilar gizi seimbang untuk anak.", "icon": "nutrition", "color": "#FFE4EC", "image": "/api/static/illustrations/gizi-seimbang.png",
      "heading": "Apa itu Gizi Seimbang?", "body": "Gizi seimbang adalah susunan makanan sehari-hari yang mengandung zat gizi dalam jenis dan jumlah yang sesuai dengan kebutuhan tubuh, dengan memperhatikan prinsip keanekaragaman pangan, aktivitas fisik, perilaku hidup bersih, dan memantau berat badan secara teratur.",
      "reminder": "Biasakan anak makan makanan sehat, beragam, dan cukup setiap hari.",
      "tips": ["Konsumsi makanan beraneka ragam setiap hari", "Batasi konsumsi gula, garam, dan lemak", "Biasakan sarapan sebelum beraktivitas", "Minum air putih yang cukup (6-8 gelas sehari)"]},
-    {"id": "makanan-bergizi", "title": "Makanan Bergizi", "subtitle": "Pilihan makanan sehat untuk si kecil.", "icon": "food-apple", "color": "#FFF4E0",
+    {"id": "makanan-bergizi", "title": "Makanan Bergizi", "subtitle": "Pilihan makanan sehat untuk si kecil.", "icon": "food-apple", "color": "#FFF4E0", "image": "/api/static/illustrations/makanan-bergizi.png",
      "heading": "Pilihan Makanan Bergizi", "body": "Berikan anak makanan yang mengandung karbohidrat (nasi, kentang), protein hewani (telur, ikan, ayam), protein nabati (tahu, tempe, kacang-kacangan), sayur dan buah berwarna-warni, serta susu untuk mendukung tumbuh kembang optimal.",
      "reminder": "Sajikan makanan bervariasi agar anak tidak bosan dan gizinya tercukupi.",
      "tips": ["Sertakan protein hewani setiap hari", "Beri 2-3 porsi sayur dan buah per hari", "Gunakan minyak sehat saat memasak", "Hindari makanan olahan & minuman manis"]},
-    {"id": "stimulasi-tumbuh", "title": "Stimulasi Tumbuh", "subtitle": "Dukung tumbuh kembang anak setiap hari.", "icon": "puzzle", "color": "#E3F2FD",
+    {"id": "stimulasi-tumbuh", "title": "Stimulasi Tumbuh", "subtitle": "Dukung tumbuh kembang anak setiap hari.", "icon": "puzzle", "color": "#E3F2FD", "image": "/api/static/illustrations/stimulasi-tumbuh.png",
      "heading": "Stimulasi Tumbuh Kembang", "body": "Stimulasi adalah kegiatan merangsang kemampuan dasar anak agar tumbuh dan berkembang secara optimal. Lakukan stimulasi melalui bermain, bercerita, bernyanyi, dan aktivitas motorik yang sesuai dengan usia anak.",
      "reminder": "Luangkan waktu bermain & berinteraksi dengan anak setiap hari.",
      "tips": ["Ajak bicara dan bercerita setiap hari", "Beri mainan sesuai usia (balok, puzzle, buku)", "Ajak bermain di luar rumah", "Batasi waktu layar (screen time)"]},
-    {"id": "pencegahan-stunting", "title": "Pencegahan Stunting", "subtitle": "Cegah stunting sejak dini dengan pola asuh tepat.", "icon": "human-child", "color": "#E8F5E9",
+    {"id": "pencegahan-stunting", "title": "Pencegahan Stunting", "subtitle": "Cegah stunting sejak dini dengan pola asuh tepat.", "icon": "human-child", "color": "#E8F5E9", "image": "/api/static/illustrations/pencegahan-stunting.png",
      "heading": "Cegah Stunting Sejak Dini", "body": "Stunting adalah gangguan pertumbuhan pada anak akibat kekurangan gizi kronis. Pencegahan dimulai sejak 1000 hari pertama kehidupan (dari kehamilan hingga anak usia 2 tahun) melalui gizi seimbang, ASI eksklusif, MPASI bergizi, dan imunisasi lengkap.",
      "reminder": "Pantau tumbuh kembang anak secara rutin di Posyandu.",
      "tips": ["Berikan ASI eksklusif 0-6 bulan", "MPASI bergizi mulai usia 6 bulan", "Imunisasi lengkap sesuai jadwal", "Rutin timbang & ukur anak setiap bulan"]},
@@ -232,6 +233,11 @@ async def get_education(material_id: str):
 
 
 app.include_router(api_router)
+
+# Static illustrations
+STATIC_DIR = ROOT_DIR / "static"
+STATIC_DIR.mkdir(exist_ok=True)
+app.mount("/api/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 app.add_middleware(CORSMiddleware, allow_credentials=True, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 

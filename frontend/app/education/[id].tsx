@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams } from 'expo-router';
 import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import ScreenHeader from '../../src/components/ScreenHeader';
-import { api, EduDetail } from '../../src/api';
+import { api, EduDetail, assetUrl } from '../../src/api';
 import { COLORS, RADIUS, SHADOW } from '../../src/theme';
 
 export default function EducationDetail() {
@@ -58,7 +58,7 @@ export default function EducationDetail() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: COLORS.background },
-  hero: { height: 200, borderRadius: RADIUS.lg, alignItems: 'center', justifyContent: 'center', ...SHADOW },
+  hero: { height: 200, borderRadius: RADIUS.lg, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', ...SHADOW },
   heading: { fontSize: 18, fontWeight: '800', color: COLORS.primary, marginTop: 20, marginBottom: 10 },
   body: { fontSize: 14, lineHeight: 22, color: COLORS.text },
   tipsBox: { backgroundColor: COLORS.white, borderRadius: RADIUS.lg, padding: 16, marginTop: 18, ...SHADOW },

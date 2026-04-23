@@ -3,6 +3,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const BASE = process.env.EXPO_PUBLIC_BACKEND_URL;
 const TOKEN_KEY = 'auth_token';
 
+export const assetUrl = (p?: string | null) => (p ? `${BASE}${p}` : undefined);
+
 export const tokenStore = {
   get: () => AsyncStorage.getItem(TOKEN_KEY),
   set: (t: string) => AsyncStorage.setItem(TOKEN_KEY, t),
@@ -26,7 +28,7 @@ async function req(path: string, options: RequestInit = {}) {
 export type User = { id: string; email: string; name: string };
 export type Child = { id: string; user_id?: string; name: string; birth_date: string; gender: string; avatar_color: string; created_at: string };
 export type WeightEntry = { id: string; child_id: string; date: string; weight_kg: number; height_cm?: number | null; note?: string; created_at: string };
-export type EduItem = { id: string; title: string; subtitle: string; icon: string; color: string };
+export type EduItem = { id: string; title: string; subtitle: string; icon: string; color: string; image?: string };
 export type EduDetail = EduItem & { heading: string; body: string; reminder: string; tips: string[] };
 
 export const api = {

@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator, Image } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { COLORS } from '../src/theme';
 import { useAuth } from '../src/auth';
+import { assetUrl } from '../src/api';
 
 export default function Splash() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function Splash() {
   return (
     <View testID="splash-screen" style={styles.container}>
       <View style={styles.iconCircle}>
-        <MaterialCommunityIcons name="baby-face" size={120} color={COLORS.primary} />
+        <Image source={{ uri: assetUrl('/api/static/illustrations/splash.png') }} style={styles.heroImg} resizeMode="contain" />
       </View>
       <Text style={styles.title}>Edukasi Gizi</Text>
       <Text style={styles.subtitle}>Buku KMS Digital</Text>
@@ -37,7 +38,8 @@ export default function Splash() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFEAF1', alignItems: 'center', justifyContent: 'center', padding: 24 },
-  iconCircle: { width: 200, height: 200, borderRadius: 100, backgroundColor: '#FFF', alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
+  iconCircle: { width: 220, height: 220, borderRadius: 110, backgroundColor: '#FFF', alignItems: 'center', justifyContent: 'center', marginBottom: 24, overflow: 'hidden' },
+  heroImg: { width: '100%', height: '100%' },
   title: { fontSize: 34, fontWeight: '800', color: COLORS.primary },
   subtitle: { fontSize: 18, color: COLORS.primaryDark, marginBottom: 20, fontWeight: '500' },
   tagline: { textAlign: 'center', color: COLORS.text, fontSize: 14, lineHeight: 22 },

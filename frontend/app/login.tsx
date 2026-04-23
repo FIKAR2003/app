@@ -75,6 +75,10 @@ export default function Login() {
             <Text style={styles.btnText}>{busy ? 'Memproses...' : 'Masuk'}</Text>
           </TouchableOpacity>
 
+          <TouchableOpacity testID="forgot-password-btn" onPress={() => Alert.alert('Lupa Password', 'Fitur reset password via email akan hadir. Untuk demo, gunakan akun:\n\n📧 admin@edukasigizi.id\n🔑 admin123\n\nAtau hubungi admin untuk reset.')}>
+            <Text style={{ color: COLORS.primary, textAlign: 'center', marginTop: 14, fontWeight: '600' }}>Lupa password?</Text>
+          </TouchableOpacity>
+
           <View style={styles.switchRow}>
             <Text style={styles.switchText}>Belum punya akun? </Text>
             <Link href="/register" asChild>
