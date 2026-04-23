@@ -2,10 +2,16 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { TouchableOpacity } from 'react-native';
 import ScreenHeader from '../../src/components/ScreenHeader';
 import { COLORS, RADIUS, SHADOW } from '../../src/theme';
+import { useAuth } from '../../src/auth';
+import { useRouter } from 'expo-router';
 
 export default function Tentang() {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const onLogout = async () => { await logout(); router.replace('/login' as any); };
   return (
     <SafeAreaView testID="tentang-screen" edges={['top']} style={styles.safe}>
       <ScreenHeader title="Tentang Aplikasi" showBack={false} />
@@ -33,6 +39,15 @@ export default function Tentang() {
           <Feature icon="book-open-variant" text="Materi edukasi gizi lengkap" />
         </View>
 
+        {user && (
+          <View style={[styles.card, { marginTop: 14 }]}>
+            <Text style={{ color: COLORS.textMuted, fontSize: 12, textAlign: 'center' }}>Masuk sebagai</Text>
+            <Text style={{ color: COLORS.primary, fontWeight: '800', textAlign: 'center', marginTop: 2 }}>{user.email}</Text>
+          </View>
+        )}
+        <TouchableOpacity testID="logout-btn" onPress={onLogout} style={{ marginTop: 14, backgroundColor: COLORS.primary, paddingHorizontal: 24, paddingVertical: 12, borderRadius: RADIUS.pill }}>
+          <Text style={{ color: COLORS.white, fontWeight: '800' }}>Keluar</Text>
+        </TouchableOpacity>
         <Text style={styles.copyright}>© 2024 – Semua Hak Dilindungi</Text>
       </ScrollView>
     </SafeAreaView>
