@@ -9,10 +9,11 @@ Aplikasi mobile (React Native Expo) untuk membantu Ibu dan Kader Posyandu memant
 - Tenaga kesehatan dasar
 
 ## Tech Stack
-- **Frontend**: React Native (Expo 54), Expo Router (file-based), react-native-svg, @react-native-community/datetimepicker, @expo/vector-icons
-- **Backend**: FastAPI + Motor (MongoDB async)
-- **Database**: MongoDB (collections: `children`, `weights`); UUID ids; `_id` excluded from responses
-- **Storage**: Data tersimpan di backend MongoDB (tanpa auth — single-device/family usage)
+- **Frontend**: React Native (Expo 54), Expo Router (file-based), react-native-svg, @react-native-community/datetimepicker, @expo/vector-icons, @react-native-async-storage/async-storage
+- **Backend**: FastAPI + Motor (MongoDB async) + bcrypt + PyJWT
+- **Auth**: JWT Bearer token (30 hari), bcrypt password hashing, admin seeded otomatis
+- **Database**: MongoDB (collections: `users`, `children`, `weights`); UUID ids; `_id` excluded dari responses
+- **Storage client**: AsyncStorage untuk JWT token (`auth_token` key)
 
 ## Implemented Features (10 Screens per Mockup)
 1. **Splash Screen** — Logo Edukasi Gizi, tagline, auto-navigate ke Home setelah 1.8s
@@ -27,13 +28,16 @@ Aplikasi mobile (React Native Expo) untuk membantu Ibu dan Kader Posyandu memant
 10. **Tentang Aplikasi** — Logo KMS, versi 1.0.0, deskripsi, daftar fitur utama
 
 ## Backend API (all under /api)
-- `GET /api/education` — list 4 materi
-- `GET /api/education/{id}` — detail materi
-- `GET/POST /api/children`
-- `GET/PUT/DELETE /api/children/{id}` (DELETE cascade hapus weights)
-- `POST /api/weights`
-- `GET /api/children/{id}/weights` (sort asc)
-- `DELETE /api/weights/{id}`
+- `POST /api/auth/register` — `{email, password, name}` → `{access_token, user}`
+- `POST /api/auth/login` — `{email, password}` → `{access_token, user}`
+- `GET /api/auth/me` — Bearer token → current user
+- `GET /api/education` — list 4 materi (public)
+- `GET /api/education/{id}` — detail materi (public)
+- `GET/POST /api/children` (Bearer, per-user)
+- `GET/PUT/DELETE /api/children/{id}` (Bearer, scoped owner)
+- `POST /api/weights` (Bearer, verify child ownership)
+- `GET /api/children/{id}/weights` (Bearer, scoped owner)
+- `DELETE /api/weights/{id}` (Bearer)
 
 ## Design System
 - Warna: Primary `#E91E63`, Pink BG `#FFE4EC`, background `#FFF8FA`, accents green/yellow/blue
